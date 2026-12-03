@@ -33,9 +33,9 @@ create table if not exists public.readings (
 create index if not exists readings_station_time_idx
   on public.readings (station_id, recorded_at desc);
 
--- Seed only 2 real devices
+-- Seed only 2 real devices (Device 1 = its actual on-site location)
 insert into public.stations (id, name, lat, lng) values
-  ('station_01', 'Device 1', 19.0748, 72.8856),
+  ('station_01', 'Device 1', 19.07522, 72.90003),
   ('station_02', 'Device 2', 19.0730, 72.8880)
 on conflict (id) do nothing;
 
